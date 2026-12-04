@@ -358,7 +358,7 @@ svg.studio .oatom.bad circle{stroke:#c4475d;stroke-width:3.5;fill:#fdedf0}
 .topicbox .resetsel{align-self:flex-start;border:0;background:none;color:var(--accent-d);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:40px}
 </style>
 
-<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
@@ -3127,16 +3127,16 @@ function init() {
   /* deep link for the Demo Library: ?topic=mixer (or a comma list, e.g. ?topic=builder,ranker) opens Practice on just those topics */
   else { let tp = []; try { tp = (new URLSearchParams(location.search).get('topic') || '').split(',').map(s => s.trim()).filter(t => TOPICS[t]); } catch (e) {}
     if (tp.length) { state.sel = new Set(tp); state.mode = 'practice'; state.ch = null; save(); renderChooser(); newQuestion(true); scrollToPlay(); } }
-  /* first-time tour (games/brand/tour.v1.js): once per device for a new student (nothing tried in either course); never over a ?mode= or ?topic= deep link; 🧭 Tour replays it */
+  /* first-time tour (games/brand/tour.v2.js): once per device for a new student (nothing tried in either course); never over a ?mode= or ?topic= deep link; 🧭 Tour replays it */
   let dl = !!m; try { dl = dl || new URLSearchParams(location.search).has('topic'); } catch (e) {}
   if (window.ddTour) ddTour.init({ id: 'bondingtheories', button: '#tourSlot', isNew: () => !COURSES.some(k => PALL[k] && (PALL[k].tried || PALL[k].xp)), auto: () => !dl, steps: () => [
     ['#course', 'Pick your class first: <b>CHEM 1A</b> or <b>CHEM 1B</b>. It sets which questions you get.'],
-    ['#cats', '<b>Step 1:</b> tap one or more tiles to pick what you want to work on.'],
-    ['#modes', '<b>Learn</b> shows Professor Tips and a worked example. <b>Practice</b> gives hints and feedback. <b>Challenge</b> is 10 mixed questions with no hints.'],
-    ['#specials', 'Short rounds: <b>Daily 5</b>, <b>Skill Check Prep</b> for your skill check, and the <b>Theory Face-Off</b>.'],
-    ['#play', 'Your question shows up here. Tap to answer. Stuck? Tap <b>Hint</b> or <b>Show step</b>. <b>Video</b> plays a matching lesson.'],
     ['#sheetBtn', 'The <b>Bonding Sheet</b> (the book button at the top) has the rules and tables. Open it any time.'],
-    ['#progressSec', 'Your XP, streak, and achievements live here.']
+    ['#cats', '<b>Step 1:</b> tap one or more tiles to pick what you want to work on.'],
+    ['#modes', '<b>Learn</b> shows a worked example. <b>Practice</b> gives hints. <b>Challenge</b> has no hints. Short rounds like <b>Daily 5</b> are just below.'],
+    ['#emptyBox', 'Your question shows up here once you pick a tile above.'],
+    ['#play .actions', 'Stuck? Tap <b>Hint</b> or <b>Show step</b>. <b>Video</b> plays a matching lesson.'],
+    ['#progressSec', 'Your XP, streak, and achievements. Saved on this device.']
   ].filter(([q]) => { const e = document.querySelector(q); return e && e.getClientRects().length; }) });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
