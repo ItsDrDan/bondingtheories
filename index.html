@@ -3002,12 +3002,12 @@ function showReport() {
   const kind = z.kind; state.ch = null; renderChooser();
   $('chAgain').onclick = () => { if (kind === 'daily') { state.mode = 'practice'; renderChooser(); refresh(); } else startRound(kind); };
   if ($('practiceMissed')) $('practiceMissed').onclick = () => { state.sel = new Set(missed.map(t => TOPICS[t] ? t : ({ scHyb: 'groups', scAtom: 'tagger', scBO: 'read', scTerm: 'termhyb', scWhy: 'why', scMOe: 'builder' })[t])); state.mode = 'practice'; save(); renderChooser(); newQuestion(true); scrollToPlay(); };
-  setMood(frac >= 0.8 ? 'victory' : frac >= 0.6 ? 'correct' : 'thinking'); if (frac >= 0.8) confetti();
+  setMood(frac >= 0.8 ? 'victory' : frac >= 0.6 ? 'correct' : 'thinking'); if (frac >= 0.8) (window.ddParty&&ddParty.big(),confetti());
 }
 
 /* ---------- achievements, toasts, confetti ---------- */
 function checkAch() {
-  ACH.forEach(a => { if (!P.ach[a[0]] && a[4](P)) { P.ach[a[0]] = Date.now(); toast(a[3], 'Achievement unlocked!', a[1], 'ach-' + a[0]); confetti(); setMood('victory'); } });
+  ACH.forEach(a => { if (!P.ach[a[0]] && a[4](P)) { P.ach[a[0]] = Date.now(); toast(a[3], 'Achievement unlocked!', a[1], 'ach-' + a[0]); (window.ddParty&&ddParty.big(),confetti()); setMood('victory'); } });
   const r = rankOf(P.xp); if (P.rankSeen !== r.name) { if (P.rankSeen) toast('medal', 'New rank!', r.name); P.rankSeen = r.name; }
   save(); renderStats();
 }
