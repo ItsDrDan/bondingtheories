@@ -2483,7 +2483,7 @@ const CH_PER_TILE = { t1: 2, t2: 3, t3: 3, t4: 2 };
 
 /* mascot: a p orbital (blue and coral lobes, node at the waist) */
 /* art: use the game's own files in assets/ when they exist (see ASSETS.md); otherwise fall back to the drawings and brand badges */
-const ART_MISS = new Set();   // art files that turned out to be missing: don't ask for them again
+const ART_MISS = new Set(['ach-streak5', 'ach-streak10', 'ach-explorer']);   // art files that turned out to be missing: don't ask for them again (these three badges have no art yet, so they use the brand badge without a 404)
 function artImg(own, fb, cls = '') { if (ART_MISS.has(own)) return fb ? `<img${cls ? ` class="${cls}"` : ''} src="${BADGE(fb)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''; return `<img${cls ? ` class="${cls}"` : ''} src="assets/${own}.webp" data-fb="${fb ? BADGE(fb) : ''}" alt="" loading="lazy" data-own="${own}" onerror="ART_MISS.add(this.dataset.own);if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}else{this.style.visibility='hidden'}">`; }
 const ART_OK = {};
 function mascotHTML(cls, id, src = 'assets/mascot/pip-idle.webp') { return `<img class="${cls}"${id ? ` id="${id}"` : ''} src="${src}" alt="Pip the p orbital" data-mood="idle" onload="ART_OK.pip=1" onerror="this.outerHTML=mascotSvg('${cls}','${id || ''}')">`; }
