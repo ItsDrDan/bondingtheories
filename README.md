@@ -2,7 +2,7 @@
 
 Study game for OpenStax Chemistry 2e Chapter 8 (§8.1–8.4: valence bond theory, hybridization, σ and π bonds, molecular orbital theory), with §7.6 VSEPR as the on-ramp. Live at https://itsdrdan.github.io/bondingtheories/
 
-Current version: v25 (v25, 2026-12-08: OpenStax-style equations via the shared games/brand/mathfmt.v1.js; see INSTRUCTORS.md)
+Current version: v25.1 (v25.1, 2026-12-09: no regex lookbehind, so the game loads on iPhones older than iOS 16.4; mfHide and the ΣD/BO line finder (mfLines) test the text before a match in code, same output as before; tools/check-mathfmt.js fails if a lookbehind comes back. v25, 2026-12-08: OpenStax-style equations via the shared games/brand/mathfmt.v1.js; see INSTRUCTORS.md)
 
 - `index.html`: the whole game (standalone; no build step). Loads the brand kit (`games/brand/itsdrdan.css`, `icons.js`, `embed.js`) and `games/track.js` for anonymous stats.
 - 4 tiles students can mix: Overlap Basics, Hybrid Workshop, Sigma & Pi, MO Builder. Modes: Learn (Professor Tips + worked examples), Practice, Challenge (10 mixed, no hints).
