@@ -283,7 +283,7 @@ table.data{border-collapse:collapse;font-size:.95rem;background:#fff;width:100%}
  .actions .btn{white-space:nowrap}
  .orbwrap{flex-direction:column;gap:8px}.oarrow{transform:rotate(90deg)}
  main.panel{padding:14px}.stem{padding:12px}.ask{font-size:1.06rem}
- .actions{grid-template-columns:repeat(3,minmax(0,1fr))}.actions .btn{font-size:.92rem;padding:10px 6px}
+ .actions{grid-template-columns:1fr 1fr 1fr}.actions .btn{font-size:.92rem;padding:10px 6px}   /* 1fr (not minmax(0,1fr)): "Show answer" is nowrap, so its column grows instead of the text running over the button edges (360-430 px phones) */
  .stat-row{grid-template-columns:1fr 1fr}.stat.rank{grid-column:1/-1}
  .lesson-layout,.rule-grid{grid-template-columns:1fr}.next-row .btn.primary{width:100%}
  .orow .olab{min-width:70px;font-size:.85rem}.obox{width:42px;height:42px}
